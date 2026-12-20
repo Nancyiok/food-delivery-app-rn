@@ -11,6 +11,13 @@ const SignUpInput = (props: IFormInput<SignUpData>) => (
 	<FormInput<SignUpData> {...props} />
 )
 
+const defaultValues: SignUpData = {
+	name: '',
+	email: '',
+	password: '',
+	confirmPassword: ''
+}
+
 export const SignUpForm = () => {
 	const onSubmit: SubmitHandler<SignUpData> = data => {
 		console.log(data)
@@ -21,6 +28,7 @@ export const SignUpForm = () => {
 	return (
 		<AuthFormWrapper
 			schema={signUpSchema}
+			defaultValues={defaultValues}
 			onSubmit={onSubmit}
 			title='Sign Up'
 			submitButtonTitle='Sign up'

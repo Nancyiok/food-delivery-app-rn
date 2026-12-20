@@ -7,10 +7,14 @@ import { FormInput, IFormInput } from '@/components/ui/FormInput'
 import { ROUTES } from '@/constants/routes'
 import { LoginData, loginSchema } from '@/schemas/auth.schema'
 
-// поле формы с уже заданным типом данных
 const LoginInput = (props: IFormInput<LoginData>) => (
 	<FormInput<LoginData> {...props} />
 )
+
+const defaultValues: LoginData = {
+	email: '',
+	password: ''
+}
 
 export const LoginForm = () => {
 	const onSubmit: SubmitHandler<LoginData> = data => {
@@ -22,6 +26,7 @@ export const LoginForm = () => {
 	return (
 		<AuthFormWrapper
 			schema={loginSchema}
+			defaultValues={defaultValues}
 			onSubmit={onSubmit}
 			title='Login'
 			submitButtonTitle='Sign in'

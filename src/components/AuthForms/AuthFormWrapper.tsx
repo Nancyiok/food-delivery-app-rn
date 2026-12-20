@@ -9,6 +9,7 @@ import { type ShemaType } from '@/hooks/useValidationMethodsForm'
 
 interface IAuthFormWrapper<T extends FieldValues> extends PropsWithChildren {
 	schema: ShemaType
+	defaultValues: T
 	onSubmit: SubmitHandler<T>
 	title: string
 	submitButtonTitle: string
@@ -18,6 +19,7 @@ interface IAuthFormWrapper<T extends FieldValues> extends PropsWithChildren {
 
 export default function AuthFormWrapper<T extends FieldValues>({
 	schema,
+	defaultValues,
 	onSubmit,
 	title,
 	submitButtonTitle,
@@ -28,6 +30,7 @@ export default function AuthFormWrapper<T extends FieldValues>({
 	return (
 		<Form
 			schema={schema}
+			defaultValues={defaultValues}
 			onSubmit={onSubmit}
 			className='mx-2 h-full items-center justify-center'
 		>

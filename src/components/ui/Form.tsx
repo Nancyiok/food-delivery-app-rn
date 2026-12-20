@@ -14,12 +14,19 @@ export const useFormSubmit = () => useContext(FormSubmitContext)
 
 interface IForm extends PropsWithChildren {
 	schema: ShemaType
+	defaultValues?: FieldValues
 	onSubmit: SubmitHandler<any>
 	className?: string
 }
 
-export const Form = ({ schema, onSubmit, children, className }: IForm) => {
-	const methods = useValidationMethodsForm(schema)
+export const Form = ({
+	schema,
+	defaultValues,
+	onSubmit,
+	children,
+	className
+}: IForm) => {
+	const methods = useValidationMethodsForm(schema, defaultValues)
 
 	return (
 		<FormProvider {...methods}>
