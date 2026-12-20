@@ -1,5 +1,5 @@
-import { PropsWithChildren } from 'react'
-import { FormProvider } from 'react-hook-form'
+import { PropsWithChildren, createContext, useContext } from 'react'
+import { FieldValues, FormProvider } from 'react-hook-form'
 import { View } from 'react-native'
 
 import {
@@ -7,17 +7,27 @@ import {
 	useValidationMethodsForm
 } from '@/hooks/useValidationMethodsForm'
 
+// функция отправки формы, её вызывает кнопка с type='submit'
+const FormSubmitContext = createContext<(() => void) | null>(null)
+
+export const useFormSubmit = () => useContext(FormSubmitContext)
+
 interface IForm extends PropsWithChildren {
 	schema: ShemaType
+	onSubmit: (data: FieldValues) => void
 	className?: string
 }
 
-export const Form = ({ schema, children, className }: IForm) => {
+export const Form = ({ schema, onSubmit, children, className }: IForm) => {
 	const methods = useValidationMethodsForm(schema)
 
 	return (
 		<FormProvider {...methods}>
-			<View className={className}>{children}</View>
+			<FormSubmitContext.Provider
+				value={() => methods.handleSubmit(onSubmit)()}
+			>
+				<View className={className}>{children}</View>
+			</FormSubmitContext.Provider>
 		</FormProvider>
 	)
 }

@@ -1,4 +1,4 @@
-import { FieldValues, useFormContext } from 'react-hook-form'
+import { FieldValues } from 'react-hook-form'
 
 import { Button } from '@/components/ui/Button'
 import { Form } from '@/components/ui/Form'
@@ -6,41 +6,21 @@ import { FormInput } from '@/components/ui/FormInput'
 
 import { loginSchema } from '@/schemas/auth.schema'
 
-const LoginFields = () => {
-	const { control, handleSubmit } = useFormContext()
-
+export const LoginForm = () => {
 	const onSubmit = (data: FieldValues) => {
 		console.log(data)
 	}
 
 	return (
-		<>
+		<Form schema={loginSchema} onSubmit={onSubmit} className='w-full px-5'>
 			<FormInput
-				control={control}
 				name='email'
 				label='Email'
 				keyboardType='email-address'
 			/>
-			<FormInput
-				control={control}
-				name='password'
-				label='Password'
-				secureTextEntry
-			/>
+			<FormInput name='password' label='Password' secureTextEntry />
 
-			<Button
-				title='Sign in'
-				onPress={() => handleSubmit(onSubmit)()}
-				className='mt-2'
-			/>
-		</>
-	)
-}
-
-export const LoginForm = () => {
-	return (
-		<Form schema={loginSchema} className='w-full px-5'>
-			<LoginFields />
+			<Button title='Sign in' type='submit' className='mt-2' />
 		</Form>
 	)
 }

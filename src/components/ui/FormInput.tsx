@@ -1,9 +1,9 @@
 import {
-	Control,
 	Controller,
 	FieldPath,
 	FieldValues,
-	RegisterOptions
+	RegisterOptions,
+	useFormContext
 } from 'react-hook-form'
 import { Text, TextInput, TextInputProps, View } from 'react-native'
 
@@ -11,7 +11,6 @@ interface IField<T extends FieldValues> extends Omit<
 	TextInputProps,
 	'onChange' | 'onChangeText' | 'value'
 > {
-	control: Control<T>
 	name: FieldPath<T>
 	label?: string
 	className?: string
@@ -22,13 +21,14 @@ interface IField<T extends FieldValues> extends Omit<
 }
 
 export const FormInput = <T extends FieldValues>({
-	control,
 	name,
 	label,
 	rules,
 	className = '',
 	...rest
 }: IField<T>) => {
+	const { control } = useFormContext<T>()
+
 	return (
 		<Controller
 			control={control}

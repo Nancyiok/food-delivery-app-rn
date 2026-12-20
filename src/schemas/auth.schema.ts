@@ -1,21 +1,27 @@
 import { z } from 'zod'
 
-import { VALIDATION_MESSAGES } from '@/constants/validation-messages'
+import {
+	AUTH_MESSAGES,
+	NAME_MIN_LENGTH,
+	PASSWORD_MIN_LENGTH
+} from '@/constants/validation/auth.constants'
 
 export const loginSchema = z.object({
-	email: z.email(VALIDATION_MESSAGES.invalidEmail),
-	password: z.string().min(6, VALIDATION_MESSAGES.passwordMin)
+	email: z.email(AUTH_MESSAGES.invalidEmail),
+	password: z.string().min(PASSWORD_MIN_LENGTH, AUTH_MESSAGES.passwordMin)
 })
 
 export const signUpSchema = z
 	.object({
-		name: z.string().min(2, VALIDATION_MESSAGES.nameMin),
-		email: z.email(VALIDATION_MESSAGES.invalidEmail),
-		password: z.string().min(6, VALIDATION_MESSAGES.passwordMin),
+		name: z.string().min(NAME_MIN_LENGTH, AUTH_MESSAGES.nameMin),
+		email: z.email(AUTH_MESSAGES.invalidEmail),
+		password: z
+			.string()
+			.min(PASSWORD_MIN_LENGTH, AUTH_MESSAGES.passwordMin),
 		confirmPassword: z.string()
 	})
 	.refine(data => data.password === data.confirmPassword, {
-		message: VALIDATION_MESSAGES.passwordsMismatch,
+		message: AUTH_MESSAGES.passwordsMismatch,
 		path: ['confirmPassword']
 	})
 
