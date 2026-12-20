@@ -2,14 +2,13 @@ import * as SplashScreen from 'expo-splash-screen'
 import {
 	PropsWithChildren,
 	createContext,
-	useContext,
 	useEffect,
 	useState
 } from 'react'
 
 import { IContext, TypeUserState } from './auth-provider.interface'
 
-const AuthContext = createContext<IContext | null>(null)
+export const AuthContext = createContext<IContext | null>(null)
 
 let _ = SplashScreen.preventAutoHideAsync()
 
@@ -37,12 +36,4 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 			{children}
 		</AuthContext.Provider>
 	)
-}
-
-export const useAuth = () => {
-	const context = useContext(AuthContext)
-	if (!context) {
-		throw new Error('useAuth должен использоваться внутри AuthProvider')
-	}
-	return context
 }

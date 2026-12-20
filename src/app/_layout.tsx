@@ -1,13 +1,13 @@
-import { Stack } from 'expo-router'
-
 import { AuthProvider } from '@/providers/auth/AuthProvider'
+
+import { RootNavigator } from '@/navigation/RootNavigator'
 
 import '../global.css'
 
 export default function RootLayout() {
 	return (
 		<AuthProvider>
-			<Stack screenOptions={{ headerShown: false }} />
+			<RootNavigator />
 		</AuthProvider>
 	)
 }
