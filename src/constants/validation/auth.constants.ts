@@ -1,3 +1,10 @@
+export const AUTH_FIELDS = {
+	name: 'name',
+	email: 'email',
+	password: 'password',
+	confirmPassword: 'confirmPassword'
+} as const
+
 export const NAME_MIN_LENGTH = 2
 export const PASSWORD_MIN_LENGTH = 6
 

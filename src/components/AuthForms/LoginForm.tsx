@@ -1,26 +1,35 @@
-import { FieldValues } from 'react-hook-form'
+import { SubmitHandler } from 'react-hook-form'
 
-import { Button } from '@/components/ui/Button'
-import { Form } from '@/components/ui/Form'
+import AuthFormWrapper from '@/components/AuthForms/AuthFormWrapper'
 import { FormInput } from '@/components/ui/FormInput'
 
+import { IAuthFormData } from '@/types/auth.interface'
+
+import { AUTH_FIELDS } from '@/constants/validation/auth.constants'
 import { loginSchema } from '@/schemas/auth.schema'
 
 export const LoginForm = () => {
-	const onSubmit = (data: FieldValues) => {
+	const onSubmit: SubmitHandler<IAuthFormData> = data => {
 		console.log(data)
 	}
 
 	return (
-		<Form schema={loginSchema} onSubmit={onSubmit} className='w-full px-5'>
+		<AuthFormWrapper
+			schema={loginSchema}
+			onSubmit={onSubmit}
+			title='Login'
+			buttonTitle='Sign in'
+		>
 			<FormInput
-				name='email'
+				name={AUTH_FIELDS.email}
 				label='Email'
 				keyboardType='email-address'
 			/>
-			<FormInput name='password' label='Password' secureTextEntry />
-
-			<Button title='Sign in' type='submit' className='mt-2' />
-		</Form>
+			<FormInput
+				name={AUTH_FIELDS.password}
+				label='Password'
+				secureTextEntry
+			/>
+		</AuthFormWrapper>
 	)
 }

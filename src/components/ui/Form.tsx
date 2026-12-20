@@ -1,5 +1,5 @@
 import { PropsWithChildren, createContext, useContext } from 'react'
-import { FieldValues, FormProvider } from 'react-hook-form'
+import { FieldValues, FormProvider, SubmitHandler } from 'react-hook-form'
 import { View } from 'react-native'
 
 import {
@@ -14,7 +14,7 @@ export const useFormSubmit = () => useContext(FormSubmitContext)
 
 interface IForm extends PropsWithChildren {
 	schema: ShemaType
-	onSubmit: (data: FieldValues) => void
+	onSubmit: SubmitHandler<any>
 	className?: string
 }
 
