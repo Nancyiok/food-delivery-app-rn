@@ -8,11 +8,7 @@ export const RootNavigator = () => {
 	return (
 		<Stack screenOptions={{ headerShown: false }}>
 			<Stack.Protected guard={!!user}>
-				<Stack.Screen name='index' />
-				<Stack.Screen name='favorites' />
-				<Stack.Screen name='search' />
-				<Stack.Screen name='explorer' />
-				<Stack.Screen name='profile' />
+				<Stack.Screen name='(app)' />
 			</Stack.Protected>
 			<Stack.Protected guard={!user}>
 				<Stack.Screen name='login' />

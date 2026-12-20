@@ -1,7 +1,8 @@
-import { TypeFeatherIconNames } from "../icon.interface";
 import { Href } from 'expo-router'
 
+import { TypeFeatherIconNames } from '../icon.interface'
+
 export interface IMenuItem {
-    icon: TypeFeatherIconNames
-    path: Href 
+	icon: TypeFeatherIconNames
+	path: Href
 }
