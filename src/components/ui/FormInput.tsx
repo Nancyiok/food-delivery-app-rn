@@ -7,6 +7,8 @@ import {
 } from 'react-hook-form'
 import { Text, TextInput, TextInputProps, View } from 'react-native'
 
+import { cn } from '@/utils/cn'
+
 export type InputType = 'text' | 'email' | 'password'
 
 const INPUT_PROPS: Record<InputType, TextInputProps> = {
@@ -58,9 +60,7 @@ export const FormInput = <T extends FieldValues>({
 			}) => (
 				<View className='mb-3'>
 					{label && (
-						<Text className='mb-1 text-sm text-gray-700'>
-							{label}
-						</Text>
+						<Text className='mb-1 text-sm text-muted'>{label}</Text>
 					)}
 
 					<TextInput
@@ -68,16 +68,17 @@ export const FormInput = <T extends FieldValues>({
 						onChangeText={onChange}
 						onBlur={onBlur}
 						autoCapitalize='none'
-						placeholderTextColor='#9ca3af'
-						className={`rounded-xl border bg-white px-4 py-3 text-base text-gray-900 ${
-							error ? 'border-red-500' : 'border-gray-300'
-						} ${className}`}
+						className={cn(
+							'rounded-xl border border-line bg-surface px-4 py-3 text-base text-foreground placeholder:text-placeholder',
+							error && 'border-danger',
+							className
+						)}
 						{...INPUT_PROPS[type]}
 						{...rest}
 					/>
 
 					{error?.message && (
-						<Text className='mt-1 text-xs text-red-500'>
+						<Text className='mt-1 text-xs text-danger'>
 							{error.message}
 						</Text>
 					)}

@@ -32,7 +32,7 @@ export default function AuthFormWrapper<T extends FieldValues>({
 			className='mx-2 h-full items-center justify-center'
 		>
 			<View className='w-9/12'>
-				<Text className='mb-4 text-center text-3xl font-medium text-black'>
+				<Text className='mb-4 text-center text-3xl font-medium text-foreground'>
 					{title}
 				</Text>
 

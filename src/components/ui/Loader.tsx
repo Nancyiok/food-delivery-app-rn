@@ -1,5 +1,7 @@
 import { ActivityIndicator, View } from 'react-native'
 
+import { cn } from '@/utils/cn'
+
 type LoaderSize = 'sm' | 'md' | 'lg' | 'xl'
 
 interface ILoader {
@@ -23,7 +25,7 @@ export const Loader = ({
 	const { size: baseSize, scale } = SIZES[size]
 
 	return (
-		<View className={`items-center justify-center ${className}`}>
+		<View className={cn('items-center justify-center', className)}>
 			<ActivityIndicator
 				size={baseSize}
 				className={colorClassName}

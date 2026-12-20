@@ -33,8 +33,10 @@ export const Button = ({
 			disabled={isLoading}
 			{...rest}
 		>
-			{isLoading && <Loader size='sm' colorClassName='text-white' />}
-			<Text className='text-center font-medium text-white'>{title}</Text>
+			{isLoading && <Loader size='sm' colorClassName='text-on-primary' />}
+			<Text className='text-center font-medium text-on-primary'>
+				{title}
+			</Text>
 		</Pressable>
 	)
 }
