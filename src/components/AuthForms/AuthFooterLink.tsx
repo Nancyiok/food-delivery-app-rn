@@ -9,10 +9,12 @@ interface IAuthFooterLink {
 
 export const AuthFooterLink = ({ text, linkText, href }: IAuthFooterLink) => {
 	return (
-		<Text className='mt-4 text-center text-sm text-gray-700'>
-			{text}{' '}
-			<Link href={href} replace className='font-medium text-primary'>
-				{linkText}
+		<Text className='mt-4 text-center text-sm'>
+			{text}
+			<Link href={href} replace asChild>
+				<Text className='font-medium text-primary underline'>
+					{linkText}
+				</Text>
 			</Link>
 		</Text>
 	)

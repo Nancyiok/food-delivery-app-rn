@@ -2,16 +2,17 @@ import { SubmitHandler } from 'react-hook-form'
 
 import { AuthFooterLink } from '@/components/AuthForms/AuthFooterLink'
 import AuthFormWrapper from '@/components/AuthForms/AuthFormWrapper'
-import { FormInput } from '@/components/ui/FormInput'
-
-import { IAuthFormData } from '@/types/auth.interface'
+import { FormInput, IFormInput } from '@/components/ui/FormInput'
 
 import { ROUTES } from '@/constants/routes'
-import { AUTH_FIELDS } from '@/constants/validation/auth.constants'
-import { signUpSchema } from '@/schemas/auth.schema'
+import { SignUpData, signUpSchema } from '@/schemas/auth.schema'
+
+const SignUpInput = (props: IFormInput<SignUpData>) => (
+	<FormInput<SignUpData> {...props} />
+)
 
 export const SignUpForm = () => {
-	const onSubmit: SubmitHandler<IAuthFormData> = data => {
+	const onSubmit: SubmitHandler<SignUpData> = data => {
 		console.log(data)
 	}
 
@@ -32,21 +33,13 @@ export const SignUpForm = () => {
 				/>
 			}
 		>
-			<FormInput name={AUTH_FIELDS.name} label='Name' />
-			<FormInput
-				name={AUTH_FIELDS.email}
-				label='Email'
-				keyboardType='email-address'
-			/>
-			<FormInput
-				name={AUTH_FIELDS.password}
-				label='Password'
-				secureTextEntry
-			/>
-			<FormInput
-				name={AUTH_FIELDS.confirmPassword}
+			<SignUpInput name='name' label='Name' />
+			<SignUpInput name='email' label='Email' type='email' />
+			<SignUpInput name='password' label='Password' type='password' />
+			<SignUpInput
+				name='confirmPassword'
 				label='Confirm password'
-				secureTextEntry
+				type='password'
 			/>
 		</AuthFormWrapper>
 	)

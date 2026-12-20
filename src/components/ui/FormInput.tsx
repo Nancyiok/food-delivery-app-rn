@@ -7,12 +7,29 @@ import {
 } from 'react-hook-form'
 import { Text, TextInput, TextInputProps, View } from 'react-native'
 
-interface IField<T extends FieldValues> extends Omit<
+export type InputType = 'text' | 'email' | 'password'
+
+const INPUT_PROPS: Record<InputType, TextInputProps> = {
+	text: {},
+	email: {
+		keyboardType: 'email-address',
+		autoComplete: 'email',
+		textContentType: 'emailAddress'
+	},
+	password: {
+		secureTextEntry: true,
+		autoComplete: 'password',
+		textContentType: 'password'
+	}
+}
+
+export interface IFormInput<T extends FieldValues> extends Omit<
 	TextInputProps,
 	'onChange' | 'onChangeText' | 'value'
 > {
 	name: FieldPath<T>
 	label?: string
+	type?: InputType
 	className?: string
 	rules?: Omit<
 		RegisterOptions<T, FieldPath<T>>,
@@ -23,10 +40,11 @@ interface IField<T extends FieldValues> extends Omit<
 export const FormInput = <T extends FieldValues>({
 	name,
 	label,
+	type = 'text',
 	rules,
 	className = '',
 	...rest
-}: IField<T>) => {
+}: IFormInput<T>) => {
 	const { control } = useFormContext<T>()
 
 	return (
@@ -54,6 +72,7 @@ export const FormInput = <T extends FieldValues>({
 						className={`rounded-xl border bg-white px-4 py-3 text-base text-gray-900 ${
 							error ? 'border-red-500' : 'border-gray-300'
 						} ${className}`}
+						{...INPUT_PROPS[type]}
 						{...rest}
 					/>
 

@@ -2,8 +2,9 @@ import { Pressable, PressableProps, Text } from 'react-native'
 
 import { useFormSubmit } from '@/components/ui/Form'
 
-import { Loader } from './Loader'
 import { cn } from '@/utils/cn'
+
+import { Loader } from './Loader'
 
 interface IButton extends Omit<PressableProps, 'children'> {
 	title: string
@@ -26,7 +27,7 @@ export const Button = ({
 		<Pressable
 			onPress={type === 'submit' && submit ? submit : onPress}
 			className={cn(
-				'items-center gap-1 rounded-lg bg-primary py-3',
+				'items-center gap-1 rounded-xl bg-primary py-4',
 				className
 			)}
 			disabled={isLoading}
