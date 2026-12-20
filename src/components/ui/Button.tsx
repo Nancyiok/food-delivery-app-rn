@@ -2,10 +2,14 @@ import { Pressable, PressableProps, Text } from 'react-native'
 
 import { useFormSubmit } from '@/components/ui/Form'
 
+import { Loader } from './Loader'
+import { cn } from '@/utils/cn'
+
 interface IButton extends Omit<PressableProps, 'children'> {
 	title: string
 	type?: 'button' | 'submit'
 	className?: string
+	isLoading?: boolean
 }
 
 export const Button = ({
@@ -13,6 +17,7 @@ export const Button = ({
 	type = 'button',
 	className = '',
 	onPress,
+	isLoading,
 	...rest
 }: IButton) => {
 	const submit = useFormSubmit()
@@ -20,10 +25,15 @@ export const Button = ({
 	return (
 		<Pressable
 			onPress={type === 'submit' && submit ? submit : onPress}
-			className={`items-center rounded-xl bg-orange-500 py-3 ${className}`}
+			className={cn(
+				'items-center gap-1 rounded-lg bg-primary py-3',
+				className
+			)}
+			disabled={isLoading}
 			{...rest}
 		>
-			<Text className='text-base font-semibold text-white'>{title}</Text>
+			{isLoading && <Loader size='sm' colorClassName='text-white' />}
+			<Text className='text-center font-medium text-white'>{title}</Text>
 		</Pressable>
 	)
 }

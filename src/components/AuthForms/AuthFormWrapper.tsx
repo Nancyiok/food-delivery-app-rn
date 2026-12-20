@@ -11,14 +11,16 @@ interface IAuthFormWrapper<T extends FieldValues> extends PropsWithChildren {
 	schema: ShemaType
 	onSubmit: SubmitHandler<T>
 	title: string
-	buttonTitle: string
+	submitButtonTitle: string
+	isLoading?: boolean
 }
 
 export default function AuthFormWrapper<T extends FieldValues>({
 	schema,
 	onSubmit,
 	title,
-	buttonTitle,
+	submitButtonTitle,
+	isLoading,
 	children
 }: IAuthFormWrapper<T>) {
 	return (
@@ -34,7 +36,12 @@ export default function AuthFormWrapper<T extends FieldValues>({
 
 				{children}
 
-				<Button title={buttonTitle} type='submit' className='mt-2' />
+				<Button
+					title={submitButtonTitle}
+					isLoading={isLoading}
+					type='submit'
+					className='mt-2'
+				/>
 			</View>
 		</Form>
 	)

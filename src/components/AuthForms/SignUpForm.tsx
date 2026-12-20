@@ -13,12 +13,15 @@ export const SignUpForm = () => {
 		console.log(data)
 	}
 
+    const isLoading = false;
+
 	return (
 		<AuthFormWrapper
 			schema={signUpSchema}
 			onSubmit={onSubmit}
 			title='Sign Up'
-			buttonTitle='Sign up'
+			submitButtonTitle='Sign up'
+			isLoading={isLoading}
 		>
 			<FormInput name={AUTH_FIELDS.name} label='Name' />
 			<FormInput
