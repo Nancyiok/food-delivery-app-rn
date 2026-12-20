@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react'
+import { PropsWithChildren, ReactNode } from 'react'
 import { FieldValues, SubmitHandler } from 'react-hook-form'
 import { Text, View } from 'react-native'
 
@@ -13,6 +13,7 @@ interface IAuthFormWrapper<T extends FieldValues> extends PropsWithChildren {
 	title: string
 	submitButtonTitle: string
 	isLoading?: boolean
+	footer?: ReactNode
 }
 
 export default function AuthFormWrapper<T extends FieldValues>({
@@ -21,6 +22,7 @@ export default function AuthFormWrapper<T extends FieldValues>({
 	title,
 	submitButtonTitle,
 	isLoading,
+	footer,
 	children
 }: IAuthFormWrapper<T>) {
 	return (
@@ -42,6 +44,8 @@ export default function AuthFormWrapper<T extends FieldValues>({
 					type='submit'
 					className='mt-2'
 				/>
+
+				{footer}
 			</View>
 		</Form>
 	)
