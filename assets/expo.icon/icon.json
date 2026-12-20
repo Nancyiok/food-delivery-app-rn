@@ -1,6 +1,6 @@
 {
 	"fill": {
-		"automatic-gradient": "extended-srgb:0.00000,0.47843,1.00000,1.00000"
+		"solid": "extended-srgb:0.08627,0.63922,0.29020,1.00000"
 	},
 	"groups": [
 		{
@@ -11,13 +11,10 @@
 					"position": {
 						"scale": 1,
 						"translation-in-points": [
-							1.1008400065293245e-5, -16.046875
+							0,
+							0
 						]
 					}
-				},
-				{
-					"image-name": "grid.png",
-					"name": "grid"
 				}
 			],
 			"shadow": {
@@ -31,7 +28,9 @@
 		}
 	],
 	"supported-platforms": {
-		"circles": ["watchOS"],
+		"circles": [
+			"watchOS"
+		],
 		"squares": "shared"
 	}
 }
