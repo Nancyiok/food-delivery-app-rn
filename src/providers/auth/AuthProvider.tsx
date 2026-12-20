@@ -1,10 +1,7 @@
 import * as SplashScreen from 'expo-splash-screen'
-import {
-	PropsWithChildren,
-	createContext,
-	useEffect,
-	useState
-} from 'react'
+import { PropsWithChildren, createContext, useEffect, useState } from 'react'
+
+import { getAccessToken, getUser } from '@/services/auth/auth.helpers'
 
 import { IContext, TypeUserState } from './auth-provider.interface'
 
@@ -16,9 +13,14 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 	const [user, setUser] = useState<TypeUserState>(null)
 
 	useEffect(() => {
-		let mounted = true
+		let isMounted = true
 		const checkAccessToken = async () => {
 			try {
+				const accessToken = await getAccessToken()
+				if (accessToken) {
+					const user = await getUser()
+					if (isMounted) setUser(user)
+				}
 			} catch {
 			} finally {
 				await SplashScreen.hideAsync()
@@ -27,7 +29,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
 		let ignore = checkAccessToken()
 		return () => {
-			mounted = false
+			isMounted = false
 		}
 	}, [])
 

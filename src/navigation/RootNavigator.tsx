@@ -2,8 +2,13 @@ import { Stack } from 'expo-router'
 
 import { useAuth } from '@/hooks/useAuth'
 
+import { useCheckAuth } from '@/providers/auth/useCheckAuth'
+
 export const RootNavigator = () => {
 	const { user } = useAuth()
+
+	// проверка сессии при запуске
+	useCheckAuth()
 
 	return (
 		<Stack screenOptions={{ headerShown: false }}>
