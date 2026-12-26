@@ -20,7 +20,7 @@ const Categories: FC = () => {
 				<ScrollView
 					horizontal
 					showsHorizontalScrollIndicator={false}
-					className='mt-5'
+					className='mt-5 '
 					contentContainerClassName='gap-5'
 				>
 					{categories.map(category => (
