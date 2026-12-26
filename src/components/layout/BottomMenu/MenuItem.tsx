@@ -1,7 +1,6 @@
-import { Link, usePathname } from 'expo-router'
-import { Pressable } from 'react-native'
+import { usePathname } from 'expo-router'
 
-import { FeatherIcon } from '@/components/ui/FeatherIcon'
+import { IconLink } from '@/components/ui/IconLink'
 
 import { IMenuItem } from './menu.interface'
 
@@ -14,15 +13,12 @@ const MenuItem = ({ item }: IMenuItemProps) => {
 	const isActive = pathname === item.path
 
 	return (
-		<Link href={item.path} asChild>
-			<Pressable className='w-[20%] items-center'>
-				<FeatherIcon
-					name={item.icon}
-					size={26}
-					className={isActive ? 'text-primary' : 'text-placeholder'}
-				/>
-			</Pressable>
-		</Link>
+		<IconLink
+			href={item.path}
+			icon={item.icon}
+			className='w-[20%] items-center'
+			iconClassName={isActive ? 'text-primary' : 'text-placeholder'}
+		/>
 	)
 }
 

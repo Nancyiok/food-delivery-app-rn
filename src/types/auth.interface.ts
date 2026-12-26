@@ -1,6 +1,8 @@
 import { IUser } from './user.interface'
 
-export interface IAuthFormData extends Pick<IUser, 'email' | 'password'> {}
+export interface IAuthFormData extends Pick<IUser, 'email' | 'password'> {
+	name?: string
+}
 
 export enum EnumSecureStore {
 	ACCESS_TOKEN = 'accessToken',
