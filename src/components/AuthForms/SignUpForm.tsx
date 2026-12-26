@@ -4,6 +4,8 @@ import { AuthFooterLink } from '@/components/AuthForms/AuthFooterLink'
 import AuthFormWrapper from '@/components/AuthForms/AuthFormWrapper'
 import { FormInput, IFormInput } from '@/components/ui/FormInput'
 
+import { useAuthMutations } from '@/hooks/useAuthMutations'
+
 import { ROUTES } from '@/constants/routes'
 import { SignUpData, signUpSchema } from '@/schemas/auth.schema'
 
@@ -19,11 +21,10 @@ const defaultValues: SignUpData = {
 }
 
 export const SignUpForm = () => {
+	const { signUpSync, isLoading } = useAuthMutations()
 	const onSubmit: SubmitHandler<SignUpData> = data => {
-		console.log(data)
+		signUpSync(data)
 	}
-
-	const isLoading = false
 
 	return (
 		<AuthFormWrapper

@@ -33,6 +33,7 @@ export default function AuthFormWrapper<T extends FieldValues>({
 			defaultValues={defaultValues}
 			onSubmit={onSubmit}
 			className='mx-2 h-full items-center justify-center'
+			resetOnSuccess
 		>
 			<View className='w-9/12'>
 				<Text className='mb-4 text-center text-3xl font-medium text-foreground'>

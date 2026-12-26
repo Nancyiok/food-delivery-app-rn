@@ -16,6 +16,7 @@ interface IForm extends PropsWithChildren {
 	schema: ShemaType
 	defaultValues?: FieldValues
 	onSubmit: SubmitHandler<any>
+	resetOnSuccess?: boolean
 	className?: string
 }
 
@@ -23,15 +24,23 @@ export const Form = ({
 	schema,
 	defaultValues,
 	onSubmit,
+	resetOnSuccess = false,
 	children,
 	className
 }: IForm) => {
 	const methods = useValidationMethodsForm(schema, defaultValues)
 
+	const submit = methods.handleSubmit(async data => {
+		await onSubmit(data)
+		if (resetOnSuccess) methods.reset()
+	})
+
 	return (
 		<FormProvider {...methods}>
 			<FormSubmitContext.Provider
-				value={() => methods.handleSubmit(onSubmit)()}
+				value={() =>
+					submit().catch(error => console.log('Form submit error:', error))
+				}
 			>
 				<View className={className}>{children}</View>
 			</FormSubmitContext.Provider>
