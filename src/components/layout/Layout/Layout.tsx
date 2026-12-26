@@ -9,7 +9,7 @@ interface ILayout {
 
 const Layout: FC<PropsWithChildren<ILayout>> = ({ children, className }) => {
 	return (
-		<View className={cn('h-full w-full bg-white mt-16 px-4', className)}>
+		<View className={cn('h-full w-full bg-white px-4 pt-4', className)}>
 			<ScrollView>{children}</ScrollView>
 		</View>
 	)
