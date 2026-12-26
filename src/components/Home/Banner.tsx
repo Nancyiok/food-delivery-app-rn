@@ -1,6 +1,7 @@
+import { Image } from 'expo-image'
 import { Link } from 'expo-router'
 import { FC } from 'react'
-import { Image, Pressable, Text, View } from 'react-native'
+import { Pressable, Text, View } from 'react-native'
 
 const Banner: FC = () => {
 	return (
@@ -20,8 +21,15 @@ const Banner: FC = () => {
 			</View>
 
 			<Image
-				source={require('@/assets/images/courier.png')}
-				className='absolute bottom-0 right-4 h-[136px] w-[107px]'
+				source={require('@/assets/images/courier.svg')}
+				style={{
+					position: 'absolute',
+					bottom: 0,
+					right: 16,
+					width: 107,
+					height: 136
+				}}
+				contentFit='contain'
 			/>
 		</View>
 	)

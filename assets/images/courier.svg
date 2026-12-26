@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="272" viewBox="0 0 214 272" fill="none">
+  <!-- hair behind the head -->
+  <path d="M68 44 C54 72 58 104 50 123 C61 132 80 132 90 126 L124 126 C134 132 151 130 161 120 C153 104 158 72 144 44 Z" fill="#5B3420"/>
+
+  <!-- body -->
+  <path d="M34 272 C32 220 34 176 44 156 C52 142 70 137 88 133 L126 133 C144 137 162 142 170 156 C180 176 182 220 180 272 Z" fill="#166534"/>
+  <!-- collar and neck -->
+  <path d="M82 134 C86 154 128 154 132 134 L124 129 L90 129 Z" fill="#FFF4DE"/>
+  <path d="M92 104 L122 104 L122 131 C120 145 94 145 92 131 Z" fill="#E9A57F"/>
+
+  <!-- head -->
+  <g transform="rotate(-4 107 90)">
+    <circle cx="74" cy="84" r="8" fill="#F6BE9A"/>
+    <circle cx="140" cy="84" r="8" fill="#F6BE9A"/>
+    <path d="M75 58 L139 58 L139 84 C139 106 125 120 107 120 C89 120 75 106 75 84 Z" fill="#F6BE9A"/>
+    <!-- fringe -->
+    <path d="M72 54 L142 54 L141 78 C136 76 131 71 129 65 C116 73 96 76 85 70 C84 75 80 79 74 80 Z" fill="#5B3420"/>
+    <!-- face -->
+    <path d="M88 79 C91 76.500 95 76.500 98 78.500 M117 78.500 C120 76.500 124 76.500 127 79" stroke="#5B3420" stroke-width="2.200" stroke-linecap="round"/>
+    <circle cx="94" cy="87" r="3" fill="#1F2937"/>
+    <circle cx="121" cy="87" r="3" fill="#1F2937"/>
+    <path d="M108 88 C110 92 111 95 107 95.500" stroke="#DB8F69" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="97" r="5" fill="#F5A58C"/>
+    <circle cx="129" cy="97" r="5" fill="#F5A58C"/>
+    <path d="M99 104 C104 109 112 108.500 117 102" stroke="#9A4A35" stroke-width="2.600" stroke-linecap="round"/>
+    <!-- cap -->
+    <path d="M67 58 C65 28 83 12 107 12 C131 12 149 28 147 58 Z" fill="#14532D"/>
+    <path d="M65 54 C90 47 126 47 152 54 C164 57 170 62 168 66 C166 70 158 68 148 65 C122 59 92 59 68 63 C62 63 61 56 65 54 Z" fill="#0F3F22"/>
+    <circle cx="107" cy="34" r="12" fill="#FFF4DE"/>
+    <path d="M107 43 C102 37 100 35 100 31.500 C100 27.500 103 25 107 25 C111 25 114 27.500 114 31.500 C114 35 112 37 107 43 Z" fill="#EF4444"/>
+    <circle cx="107" cy="31.500" r="2.600" fill="#FFF4DE"/>
+  </g>
+
+  <!-- sleeves -->
+  <path d="M55 170 C42 194 32 222 36 240 C38 248 44 251 50 250" stroke="#166534" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M159 170 C172 192 182 214 178 232 C176 240 170 243 164 242" stroke="#166534" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- sleeve folds -->
+  <path d="M62 168 C55 190 49 212 49 236 M152 168 C159 188 165 208 165 228" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- groceries -->
+  <g transform="rotate(12 140 160)">
+    <rect x="128" y="128" width="22" height="70" rx="11" fill="#E7A84D"/>
+    <path d="M134 145 L144 139 M134 157 L144 151 M134 169 L144 163" stroke="#C98530" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M84 188 C66 176 62 160 68 148 C82 152 92 168 90 188 Z" fill="#16A34A"/>
+  <path d="M84 188 C80 170 86 154 98 146 C106 160 102 178 94 190 Z" fill="#22C55E"/>
+  <circle cx="110" cy="174" r="17" fill="#EF4444"/>
+  <circle cx="103" cy="168" r="3.500" fill="#F87171"/>
+  <path d="M110 160 C105 155 99 155 96 159 C100 164 106 164 110 160 C114 164 120 164 124 159 C121 155 115 155 110 160 Z" fill="#4ADE80"/>
+  <path d="M110 160 L112 152" stroke="#4ADE80" stroke-width="3.500" stroke-linecap="round"/>
+
+  <!-- bag, the same as on the app icon -->
+  <path d="M58 188 C58 183 61 180 66 180 L148 180 C153 180 156 183 156 188 L156 272 L58 272 Z" fill="#FFF4DE"/>
+  <path d="M58 188 C58 183 61 180 66 180 L148 180 C153 180 156 183 156 188 L156 195 L58 195 Z" fill="#F1DCB4"/>
+  <circle cx="95" cy="211" r="5" fill="#14532D"/>
+  <circle cx="121" cy="211" r="5" fill="#14532D"/>
+  <circle cx="85" cy="221" r="4.500" fill="#FBA4A4"/>
+  <circle cx="131" cy="221" r="4.500" fill="#FBA4A4"/>
+  <path d="M97 220 C101 230 115 230 119 220" stroke="#14532D" stroke-width="4.500" stroke-linecap="round"/>
+
+  <!-- left hand and cuff -->
+  <path d="M66 239 L79 237 M66 246.500 L84 246 M66 254 L83 255 M66 261 L77 262.500" stroke="#F6BE9A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M58 235 L68 235 L68 265 L58 265 Z" fill="#F6BE9A"/>
+  <path d="M58 236 L58 265" stroke="#14532D" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- right hand and cuff -->
+  <path d="M148 231 L135 229 M148 238.500 L130 238 M148 246 L131 247 M148 253 L137 254.500" stroke="#F6BE9A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M146 227 L156 227 L156 257 L146 257 Z" fill="#F6BE9A"/>
+  <path d="M156 228 L156 257" stroke="#14532D" stroke-width="7" stroke-linecap="round"/>
+</svg>
