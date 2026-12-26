@@ -1,26 +1,84 @@
+import { Pressable, Text, View } from 'react-native'
 import RnToast, {
-	BaseToast,
 	BaseToastProps,
 	ToastConfig
 } from 'react-native-toast-message'
 
-import colors from '@/constants/colors'
+import { TypeFeatherIconNames } from '@/components/layout/icon.interface'
+import { FeatherIcon } from '@/components/ui/FeatherIcon'
 
-const options = (primaryColor: string): BaseToastProps => ({
-	style: { backgroundColor: colors.toast, borderLeftColor: primaryColor },
-	text1Style: {
-		color: colors['on-primary'],
-		fontSize: 16
-	},
-	text2Style: {
-		fontSize: 14
-	}
-})
+import { cn } from '@/utils/cn'
+
+interface IToastCard extends Pick<
+	BaseToastProps,
+	'text1' | 'text2' | 'onPress'
+> {
+	icon: TypeFeatherIconNames
+	iconClassName: string
+}
+
+const ToastCard = ({
+	text1,
+	text2,
+	onPress,
+	icon,
+	iconClassName
+}: IToastCard) => (
+	<Pressable
+		onPress={onPress}
+		className='w-11/12 flex-row items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 shadow-sm'
+	>
+		<FeatherIcon name={icon} size={22} className={iconClassName} />
+
+		<View className='flex-1'>
+			{!!text1 && (
+				<Text
+					className='text-base font-medium text-foreground'
+					numberOfLines={1}
+				>
+					{text1}
+				</Text>
+			)}
+			{!!text2 && (
+				<Text
+					className={cn('text-sm text-muted', text1 && 'mt-0.5')}
+					numberOfLines={3}
+				>
+					{text2}
+				</Text>
+			)}
+		</View>
+	</Pressable>
+)
 
 const toastConfig: ToastConfig = {
-	success: props => <BaseToast {...props} {...options(colors.success)} />,
-	info: props => <BaseToast {...props} {...options(colors.info)} />,
-	error: props => <BaseToast {...props} {...options(colors.danger)} />
+	success: ({ text1, text2, onPress }) => (
+		<ToastCard
+			text1={text1}
+			text2={text2}
+			onPress={onPress}
+			icon='check-circle'
+			iconClassName='text-success'
+		/>
+	),
+	info: ({ text1, text2, onPress }) => (
+		<ToastCard
+			text1={text1}
+			text2={text2}
+			onPress={onPress}
+			icon='info'
+			iconClassName='text-info'
+		/>
+	),
+	error: ({ text1, text2, onPress }) => (
+		<ToastCard
+			text1={text1}
+			text2={text2}
+			onPress={onPress}
+			icon='alert-circle'
+			iconClassName='text-danger'
+		/>
+	)
 }
 
 const Toast = () => <RnToast topOffset={50} config={toastConfig} />
