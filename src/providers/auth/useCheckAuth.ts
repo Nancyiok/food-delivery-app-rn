@@ -27,5 +27,5 @@ export const useCheckAuth = () => {
 		}
 
 		checkRefreshToken()
-	}, [])
+	}, [setUser])
 }

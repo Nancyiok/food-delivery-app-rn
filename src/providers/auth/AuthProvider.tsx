@@ -1,6 +1,7 @@
 import * as SplashScreen from 'expo-splash-screen'
 import { PropsWithChildren, createContext, useEffect, useState } from 'react'
 
+import { setOnSessionExpired } from '@/services/api/interceptors.api'
 import { getAccessToken, getUser } from '@/services/auth/auth.helpers'
 
 import { IContext, TypeUserState } from './auth-provider.interface'
@@ -27,10 +28,15 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 			}
 		}
 
-		let ignore = checkAccessToken()
+		checkAccessToken()
 		return () => {
 			isMounted = false
 		}
+	}, [])
+
+	useEffect(() => {
+		setOnSessionExpired(() => setUser(null))
+		return () => setOnSessionExpired(null)
 	}, [])
 
 	return (
