@@ -19,9 +19,9 @@ const defaultValues: LoginData = {
 }
 
 export const LoginForm = () => {
-	const { loginSync, isLoading } = useAuthMutations()
-	const onSubmit: SubmitHandler<LoginData> = data => {
-		loginSync(data)
+	const { loginAsync, isLoading } = useAuthMutations()
+	const onSubmit: SubmitHandler<LoginData> = async data => {
+		await loginAsync(data)
 	}
 
 	return (

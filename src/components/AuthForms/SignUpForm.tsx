@@ -21,9 +21,9 @@ const defaultValues: SignUpData = {
 }
 
 export const SignUpForm = () => {
-	const { signUpSync, isLoading } = useAuthMutations()
-	const onSubmit: SubmitHandler<SignUpData> = data => {
-		signUpSync(data)
+	const { signUpAsync, isLoading } = useAuthMutations()
+	const onSubmit: SubmitHandler<SignUpData> = async data => {
+		await signUpAsync(data)
 	}
 
 	return (

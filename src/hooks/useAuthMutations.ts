@@ -8,7 +8,7 @@ import { useAuth } from './useAuth'
 
 export const useAuthMutations = () => {
 	const { setUser } = useAuth()
-	const { mutate: loginSync, isPending: isLoginLoading } = useMutation({
+	const { mutateAsync: loginAsync, isPending: isLoginLoading } = useMutation({
 		mutationKey: ['login'],
 		mutationFn: (data: IAuthFormData) => AuthService.login(data),
 		onSuccess(data) {
@@ -16,7 +16,7 @@ export const useAuthMutations = () => {
 		}
 	})
 
-	const { mutate: signUpSync, isPending: isSignUpLoading } = useMutation({
+	const { mutateAsync: signUpAsync, isPending: isSignUpLoading } = useMutation({
 		mutationKey: ['signUp'],
 		mutationFn: (data: IAuthFormData) => AuthService.register(data),
 		onSuccess(data) {
@@ -25,8 +25,8 @@ export const useAuthMutations = () => {
 	})
 
 	return {
-		loginSync,
-		signUpSync,
+		loginAsync,
+		signUpAsync,
 		isLoading: isLoginLoading || isSignUpLoading
 	}
 }

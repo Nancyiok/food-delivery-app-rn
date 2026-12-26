@@ -27,7 +27,7 @@ export const Button = ({
 		<Pressable
 			onPress={type === 'submit' && submit ? submit : onPress}
 			className={cn(
-				'items-center gap-1 rounded-xl bg-primary py-4',
+				'flex-row items-center justify-center gap-2 rounded-xl bg-primary py-4',
 				className
 			)}
 			disabled={isLoading}
