@@ -4,8 +4,8 @@ import { ScrollView, Text, View } from 'react-native'
 import { IProduct } from '@/types/product.interface'
 
 import Heading from '../ui/Heading'
-import { Loader } from '../ui/Loader'
 
+import CatalogSkeleton from './CatalogSkeleton'
 import ProductItem from './ProductItem'
 
 interface ICatalog {
@@ -20,7 +20,7 @@ const Catalog: FC<ICatalog> = ({ title, products, isLoading }) => {
 			{title && <Heading>{title}</Heading>}
 
 			{isLoading ? (
-				<Loader className='mt-5' />
+				<CatalogSkeleton />
 			) : products?.length ? (
 				<ScrollView
 					className='mt-5'

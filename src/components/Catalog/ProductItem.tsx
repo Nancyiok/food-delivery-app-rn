@@ -11,7 +11,7 @@ interface IProductItem {
 
 const ProductItem: FC<IProductItem> = ({ product }) => {
 	return (
-		<View className='w-1/2'>
+		<View className='w-[48%]'>
 			<View className='items-center rounded-xl bg-gray-100 p-4'>
 				<Image
 					source={{ uri: getImageUrl(product.image) }}

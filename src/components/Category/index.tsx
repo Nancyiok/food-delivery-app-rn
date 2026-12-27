@@ -4,7 +4,6 @@ import { Text } from 'react-native'
 import Catalog from '../Catalog/Catalog'
 import Layout from '../layout/Layout/Layout'
 import BackHeader from '../ui/BackHeader'
-import { Loader } from '../ui/Loader'
 
 import { useCategory } from './useCategory'
 
@@ -15,15 +14,13 @@ const CategoryFeature = () => {
 
 	return (
 		<Layout>
-			<BackHeader title={category?.name} />
+			<BackHeader title={category?.name} isLoading={isCategoryLoading} />
 
-			{isCategoryLoading ? (
-				<Loader className='mt-5' />
-			) : category ? (
+			{isCategoryLoading || category ? (
 				<Catalog
 					title='Catalog'
 					products={products}
-					isLoading={isProductsLoading}
+					isLoading={isCategoryLoading || isProductsLoading}
 				/>
 			) : (
 				<Text className='mt-5 text-muted'>Category not found</Text>

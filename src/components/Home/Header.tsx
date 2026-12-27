@@ -3,15 +3,20 @@ import { Text, View } from 'react-native'
 
 import { useProfile } from '../Profile/useProfile'
 import { IconLink } from '../ui/IconLink'
+import Skeleton from '../ui/Skeleton'
 
 const Header: FC = () => {
-	const { profile } = useProfile()
+	const { profile, isLoading } = useProfile()
 
 	return (
 		<View className='flex-row items-center justify-between'>
-			<Text className='text-2xl font-medium'>
-				Hello, {profile?.name}!
-			</Text>
+			{isLoading ? (
+				<Skeleton className='h-8 w-48' />
+			) : (
+				<Text className='text-2xl font-medium'>
+					Hello, {profile?.name}!
+				</Text>
+			)}
 
 			<IconLink href='/cart' icon='shopping-cart' />
 		</View>

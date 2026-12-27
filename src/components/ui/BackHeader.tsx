@@ -4,12 +4,14 @@ import { Pressable, View } from 'react-native'
 
 import { FeatherIcon } from './FeatherIcon'
 import Heading from './Heading'
+import Skeleton from './Skeleton'
 
 interface IBackHeader {
 	title?: string
+	isLoading?: boolean
 }
 
-const BackHeader: FC<IBackHeader> = ({ title }) => {
+const BackHeader: FC<IBackHeader> = ({ title, isLoading }) => {
 	const router = useRouter()
 
 	const goBack = () =>
@@ -29,7 +31,11 @@ const BackHeader: FC<IBackHeader> = ({ title }) => {
 					className='text-muted'
 				/>
 			</Pressable>
-			<Heading className='flex-1'>{title}</Heading>
+			{isLoading ? (
+				<Skeleton className='h-7 w-32' />
+			) : (
+				<Heading className='flex-1'>{title}</Heading>
+			)}
 		</View>
 	)
 }

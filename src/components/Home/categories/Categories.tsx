@@ -2,8 +2,8 @@ import { FC } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
 import Heading from '@/components/ui/Heading'
-import { Loader } from '@/components/ui/Loader'
 
+import CategoriesSkeleton from './CategoriesSkeleton'
 import CategoryItem from './CategoryItem'
 import { useGetAllCategories } from './useGetAllCategories'
 
@@ -15,7 +15,7 @@ const Categories: FC = () => {
 			<Heading>Categories</Heading>
 
 			{isLoading ? (
-				<Loader className='mt-5' />
+				<CategoriesSkeleton />
 			) : categories?.length ? (
 				<ScrollView
 					horizontal
