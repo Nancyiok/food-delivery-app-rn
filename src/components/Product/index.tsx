@@ -8,6 +8,7 @@ import { getImageUrl } from '@/config/api.config'
 import Layout from '../layout/Layout/Layout'
 import BackHeader from '../ui/BackHeader'
 
+import AddToCartButton from './AddToCartButton'
 import ProductSkeleton from './ProductSkeleton'
 import { useProduct } from './useProduct'
 
@@ -33,7 +34,8 @@ const ProductFeature = () => {
 					<Text className='mt-5 text-2xl font-medium text-primary'>
 						{convertPrice(product.price)}
 					</Text>
-					<Text className='mt-3 text-base text-muted'>
+					<AddToCartButton productId={product.id} />
+					<Text className='mt-5 text-base text-muted'>
 						{product.description}
 					</Text>
 				</View>
