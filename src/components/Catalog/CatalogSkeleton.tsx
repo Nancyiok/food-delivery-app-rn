@@ -10,6 +10,7 @@ const CatalogSkeleton: FC = () => {
 				<View key={item} className='w-[48%]'>
 					<Skeleton className='h-36 rounded-xl' />
 					<Skeleton className='mt-3 h-5 w-28' />
+					<Skeleton className='mt-2 h-4 w-16' />
 					<Skeleton className='mt-2 h-5 w-12' />
 				</View>
 			))}

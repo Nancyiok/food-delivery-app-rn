@@ -1,0 +1,45 @@
+import { useLocalSearchParams } from 'expo-router'
+import { Image, Text, View } from 'react-native'
+
+import { getImageUrl } from '@/config/api.config'
+
+import Layout from '../layout/Layout/Layout'
+import BackHeader from '../ui/BackHeader'
+
+import ProductSkeleton from './ProductSkeleton'
+import { useProduct } from './useProduct'
+
+const ProductFeature = () => {
+	const { slug } = useLocalSearchParams<{ slug: string }>()
+	const { product, isLoading } = useProduct(slug)
+
+	return (
+		<Layout>
+			<BackHeader title={product?.name} isLoading={isLoading} />
+
+			{isLoading ? (
+				<ProductSkeleton />
+			) : product ? (
+				<View className='mb-4 mt-5'>
+					<View className='items-center rounded-2xl bg-gray-100 p-6'>
+						<Image
+							source={{ uri: getImageUrl(product.image) }}
+							className='h-60 w-60'
+							resizeMode='contain'
+						/>
+					</View>
+					<Text className='mt-5 text-2xl font-medium text-primary'>
+						${product.price}
+					</Text>
+					<Text className='mt-3 text-base text-muted'>
+						{product.description}
+					</Text>
+				</View>
+			) : (
+				<Text className='mt-5 text-muted'>Product not found</Text>
+			)}
+		</Layout>
+	)
+}
+
+export default ProductFeature
