@@ -1,5 +1,6 @@
 module.exports = {
 	primary: '#16a34a',
+	'primary-light': '#47AA52',
 	'on-primary': '#ffffff',
 	surface: '#ffffff',
 	foreground: '#111827',

@@ -5,7 +5,7 @@ import { Pressable, Text, View } from 'react-native'
 
 const Banner: FC = () => {
 	return (
-		<View className='mt-5 w-full rounded-2xl bg-[#47AA52] p-5'>
+		<View className='mt-5 w-full rounded-2xl bg-primary-light p-5'>
 			<View className='pr-28'>
 				<Text className='text-xl font-medium text-white'>
 					Fast delivery - delicious choice every time!
