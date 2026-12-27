@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Pressable, Text } from 'react-native'
 
+import { useActions } from '@/hooks/useActions'
+
 import { cn } from '@/utils/cn'
 
 import { FeatherIcon } from '../ui/FeatherIcon'
@@ -12,6 +14,8 @@ type Props = {
 const AddToCartButton = ({ productId }: Props) => {
 	const [isInCart, setIsInCart] = useState(false)
 	const textColor = cn('text-on-primary', isInCart && 'text-primary')
+
+	const { addToCart, removeFromCart } = useActions()
 
 	return (
 		<Pressable
