@@ -1,25 +1,38 @@
-import { useState } from 'react'
 import { Pressable, Text } from 'react-native'
 
 import { useActions } from '@/hooks/useActions'
+import { useCart } from '@/hooks/useCart'
+
+import { IProduct } from '@/types/product.interface'
 
 import { cn } from '@/utils/cn'
 
 import { FeatherIcon } from '../ui/FeatherIcon'
 
 type Props = {
-	productId: string
+	product: IProduct
 }
 
-const AddToCartButton = ({ productId }: Props) => {
-	const [isInCart, setIsInCart] = useState(false)
-	const textColor = cn('text-on-primary', isInCart && 'text-primary')
-
+const AddToCartButton = ({ product }: Props) => {
 	const { addToCart, removeFromCart } = useActions()
+
+	const { items } = useCart()
+
+	const isInCart = items.some(cartItem => cartItem.product.id === product.id)
+
+	const cartHandler = () => {
+		if (isInCart) {
+			removeFromCart(product.id)
+		} else {
+			addToCart({ product, quantity: 1 })
+		}
+	}
+
+	const textColor = cn('text-on-primary', isInCart && 'text-primary')
 
 	return (
 		<Pressable
-			onPress={() => setIsInCart(prev => !prev)}
+			onPress={cartHandler}
 			accessibilityRole='button'
 			className={cn(
 				'mt-5 flex-row items-center justify-center gap-3 rounded-xl border-2 border-primary bg-primary py-4 active:bg-primary-light',

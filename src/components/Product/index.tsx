@@ -36,7 +36,7 @@ const ProductFeature = () => {
 					<Text className='mt-5 text-2xl font-medium text-primary'>
 						{convertPrice(product.price)}
 					</Text>
-					<AddToCartButton productId={product.id} />
+					<AddToCartButton product={product} />
 					<Text className='mt-5 text-base text-muted'>
 						{product.description}
 					</Text>
