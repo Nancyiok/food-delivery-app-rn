@@ -9,7 +9,7 @@ import CatalogSkeleton from './CatalogSkeleton'
 import ProductItem from './ProductItem'
 
 interface ICatalog {
-	title: string
+	title?: string
 	products?: IProduct[]
 	isLoading?: boolean
 }
@@ -31,7 +31,7 @@ const Catalog: FC<ICatalog> = ({ title, products, isLoading }) => {
 					))}
 				</ScrollView>
 			) : (
-				<Text className='mt-5 text-muted'>Products not found</Text>
+				<Text className='mt-5 text-muted text-center'>Products not found</Text>
 			)}
 		</View>
 	)

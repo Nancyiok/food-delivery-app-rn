@@ -1,4 +1,5 @@
 import {
+	Control,
 	Controller,
 	FieldPath,
 	FieldValues,
@@ -33,6 +34,7 @@ export interface IFormInput<T extends FieldValues> extends Omit<
 	label?: string
 	type?: InputType
 	className?: string
+	manualControl?: Control<T>
 	rules?: Omit<
 		RegisterOptions<T, FieldPath<T>>,
 		'valueAsNumber' | 'valueAsDate' | 'setValueAs' | 'disabled'
@@ -45,13 +47,14 @@ export const FormInput = <T extends FieldValues>({
 	type = 'text',
 	rules,
 	className = '',
+	manualControl,
 	...rest
 }: IFormInput<T>) => {
-	const { control } = useFormContext<T>()
+	const formContext = useFormContext<T>()
 
 	return (
 		<Controller
-			control={control}
+			control={manualControl ?? formContext?.control}
 			name={name}
 			rules={rules}
 			render={({
