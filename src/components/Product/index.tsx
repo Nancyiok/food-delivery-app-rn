@@ -1,6 +1,8 @@
 import { useLocalSearchParams } from 'expo-router'
 import { Image, Text, View } from 'react-native'
 
+import { convertPrice } from '@/utils/convertPrice'
+
 import { getImageUrl } from '@/config/api.config'
 
 import Layout from '../layout/Layout/Layout'
@@ -29,7 +31,7 @@ const ProductFeature = () => {
 						/>
 					</View>
 					<Text className='mt-5 text-2xl font-medium text-primary'>
-						${product.price}
+						{convertPrice(product.price)}
 					</Text>
 					<Text className='mt-3 text-base text-muted'>
 						{product.description}

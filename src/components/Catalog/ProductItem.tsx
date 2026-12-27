@@ -4,6 +4,8 @@ import { Image, Pressable, Text, View } from 'react-native'
 
 import { IProduct } from '@/types/product.interface'
 
+import { convertPrice } from '@/utils/convertPrice'
+
 import { getImageUrl } from '@/config/api.config'
 
 interface IProductItem {
@@ -38,8 +40,8 @@ const ProductItem: FC<IProductItem> = ({ product }) => {
 						{product.category.name}
 					</Text>
 				)}
-				<Text className='mt-1 font-medium text-primary'>
-					${product.price}
+				<Text className='mt-1 w-[55px] rounded-full bg-primary-light py-0.5 text-center text-sm font-normal text-white'>
+					{convertPrice(product.price)}
 				</Text>
 			</Pressable>
 		</Link>
