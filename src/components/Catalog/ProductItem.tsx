@@ -8,43 +8,51 @@ import { convertPrice } from '@/utils/convertPrice'
 
 import { getImageUrl } from '@/config/api.config'
 
+import FavoriteButton from './FavoriteButton'
+
 interface IProductItem {
 	product: IProduct
 }
 
 const ProductItem: FC<IProductItem> = ({ product }) => {
 	return (
-		<Link
-			href={{
-				pathname: '/product/[slug]',
-				params: { slug: product.slug }
-			}}
-			asChild
-		>
-			<Pressable className='w-[48%]'>
-				<View className='items-center rounded-xl bg-gray-100 p-4'>
-					<Image
-						source={{ uri: getImageUrl(product.image) }}
-						className='h-28 w-28'
-						resizeMode='contain'
-					/>
-				</View>
-				<Text
-					numberOfLines={1}
-					className='mt-2 font-medium text-foreground'
-				>
-					{product.name}
-				</Text>
-				{product.category && (
-					<Text numberOfLines={1} className='mt-1 text-sm text-muted'>
-						{product.category.name}
+		<View className='w-[48%]'>
+			<Link
+				href={{
+					pathname: '/product/[slug]',
+					params: { slug: product.slug }
+				}}
+				asChild
+			>
+				<Pressable>
+					<View className='items-center rounded-xl bg-gray-100 p-4'>
+						<Image
+							source={{ uri: getImageUrl(product.image) }}
+							className='h-28 w-28'
+							resizeMode='contain'
+						/>
+					</View>
+					<Text
+						numberOfLines={1}
+						className='mt-2 font-medium text-foreground'
+					>
+						{product.name}
 					</Text>
-				)}
-				<Text className='mt-1 w-[55px] rounded-full bg-primary-light py-0.5 text-center text-sm font-normal text-white'>
-					{convertPrice(product.price)}
-				</Text>
-			</Pressable>
-		</Link>
+					{product.category && (
+						<Text
+							numberOfLines={1}
+							className='mt-1 text-sm text-muted'
+						>
+							{product.category.name}
+						</Text>
+					)}
+					<Text className='mt-1 w-[55px] rounded-full bg-primary-light py-0.5 text-center text-sm font-normal text-white'>
+						{convertPrice(product.price)}
+					</Text>
+				</Pressable>
+			</Link>
+			<FavoriteButton productId={product.id} />
+		</View>
 	)
 }
 

@@ -5,6 +5,7 @@ import { convertPrice } from '@/utils/convertPrice'
 
 import { getImageUrl } from '@/config/api.config'
 
+import FavoriteButton from '../Catalog/FavoriteButton'
 import Layout from '../layout/Layout/Layout'
 import BackHeader from '../ui/BackHeader'
 
@@ -30,6 +31,7 @@ const ProductFeature = () => {
 							className='h-60 w-60'
 							resizeMode='contain'
 						/>
+						<FavoriteButton productId={product.id} />
 					</View>
 					<Text className='mt-5 text-2xl font-medium text-primary'>
 						{convertPrice(product.price)}

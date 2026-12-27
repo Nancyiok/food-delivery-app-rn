@@ -2,9 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 
 import { ProductService } from '@/services/product.service'
 
+import { QUERY_KEYS } from '@/constants/query-keys'
+
 export const useProduct = (slug: string) => {
 	const { data: product, isLoading } = useQuery({
-		queryKey: ['get product by slug', slug],
+		queryKey: [QUERY_KEYS.product, slug],
 		queryFn: () => ProductService.getBySlug(slug),
 		retry: false
 	})

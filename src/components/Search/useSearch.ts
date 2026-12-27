@@ -3,12 +3,13 @@ import { useQuery } from '@tanstack/react-query'
 import { ProductService } from '@/services/product.service'
 
 import { useSearchForm } from './useSearchForm'
+import { QUERY_KEYS } from '@/constants/query-keys'
 
 export const useSearch = () => {
 	const { searchTerm, debouncedSearch, control } = useSearchForm()
 
 	const { data: products, isLoading } = useQuery({
-		queryKey: ['search products', debouncedSearch],
+		queryKey: [QUERY_KEYS.searchProducts, debouncedSearch],
 		queryFn: () => ProductService.getAll(debouncedSearch),
 		enabled: !!debouncedSearch
 	})

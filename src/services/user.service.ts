@@ -14,7 +14,7 @@ export const UserService = {
 
 	async toggleFavorite(productId: string) {
 		return request<IUser>({
-			url: getUsersUrl(`profile/favorites/${productId}`),
+			url: getUsersUrl(`/profile/favorites/${productId}`),
 			method: 'PATCH'
 		})
 	}
