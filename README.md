@@ -1,56 +1,70 @@
-# Welcome to your Expo app 👋
+<p align="center">
+  <img src="assets/images/splash-icon.png" height="200" alt="Smiling paper bag with groceries" />
+</p>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<h1 align="center">Food delivery app</h1>
 
-## Get started
+Mobile app for ordering food. I built it with React Native and Expo. The backend is in a [separate repository](https://github.com/Nancyiok/food-delivery-app).
 
-1. Install dependencies
+## Screenshots
 
-    ```bash
-    npm install
-    ```
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/home.png" width="250" alt="Home screen with a banner, categories and products" /><br /><b>Home</b></td>
+    <td align="center" width="33%"><img src="docs/screenshots/search.png" width="250" alt="Search results for pizza" /><br /><b>Search</b></td>
+    <td align="center" width="33%"><img src="docs/screenshots/product.png" width="250" alt="Product page of a pepperoni pizza" /><br /><b>Product</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/favorites.png" width="250" alt="List of favorite products" /><br /><b>Favorites</b></td>
+    <td align="center" width="33%"><img src="docs/screenshots/cart.png" width="250" alt="Cart with three products and a total" /><br /><b>Cart</b></td>
+    <td align="center" width="33%"><img src="docs/screenshots/thanks.png" width="250" alt="Thank you screen after an order" /><br /><b>Order placed</b></td>
+  </tr>
+</table>
 
-2. Start the app
+You can sign up, browse products by category, search, save favorites, fill the cart and pay for the order with Stripe.
 
-    ```bash
-    npx expo start
-    ```
+## Tech stack
 
-In the output, you'll find options to open the app in a
+<table>
+  <tr>
+    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br /><sub><b>TypeScript</b></sub></td>
+    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React Native" /><br /><sub><b>React Native</b></sub></td>
+    <td align="center" width="90"><img src="https://cdn.simpleicons.org/expo/4630EB" width="48" height="48" alt="Expo" /><br /><sub><b>Expo</b></sub></td>
+    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="NativeWind" /><br /><sub><b>NativeWind</b></sub></td>
+    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=redux" width="48" height="48" alt="Redux Toolkit" /><br /><sub><b>Redux Toolkit</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="90"><img src="https://cdn.simpleicons.org/reactquery/FF4154" width="48" height="48" alt="TanStack Query" /><br /><sub><b>TanStack Query</b></sub></td>
+    <td align="center" width="90"><img src="https://cdn.simpleicons.org/reacthookform/EC5990" width="48" height="48" alt="React Hook Form" /><br /><sub><b>React Hook Form</b></sub></td>
+    <td align="center" width="90"><img src="https://cdn.simpleicons.org/zod/3E67B1" width="48" height="48" alt="Zod" /><br /><sub><b>Zod</b></sub></td>
+    <td align="center" width="90"><img src="https://cdn.simpleicons.org/axios/5A29E4" width="48" height="48" alt="Axios" /><br /><sub><b>Axios</b></sub></td>
+    <td align="center" width="90"><img src="https://cdn.simpleicons.org/stripe/635BFF" width="48" height="48" alt="Stripe" /><br /><sub><b>Stripe</b></sub></td>
+  </tr>
+</table>
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## How to run it
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+You need Node.js and the [backend](https://github.com/Nancyiok/food-delivery-app) running on your computer.
 
-## Get a fresh project
-
-When you're ready, run:
+Install the packages:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Create a `.env` file in the project root:
 
-### Other setup steps
+```env
+EXPO_PUBLIC_SERVER_URL=http://192.168.0.10:4200
+STRIPE_KEY=publishable key from your Stripe dashboard
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Use the local IP address of your computer instead of `192.168.0.10`. `localhost` will not work on a phone.
 
-## Learn more
+Start the app:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Scan the QR code with [Expo Go](https://expo.dev/go) or press `a` to open the Android emulator.
