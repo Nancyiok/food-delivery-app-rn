@@ -9,6 +9,7 @@ import { convertPrice } from '@/utils/convertPrice'
 import { getImageUrl } from '@/config/api.config'
 
 import FavoriteButton from './FavoriteButton'
+import { ROUTES } from '@/constants/routes'
 
 interface IProductItem {
 	product: IProduct
@@ -19,7 +20,7 @@ const ProductItem: FC<IProductItem> = ({ product }) => {
 		<View className='w-[48%]'>
 			<Link
 				href={{
-					pathname: '/product/[slug]',
+					pathname: ROUTES.product,
 					params: { slug: product.slug }
 				}}
 				asChild

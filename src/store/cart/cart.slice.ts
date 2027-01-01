@@ -5,6 +5,7 @@ import {
 	ICartInitialState,
 	IChangeQuantityPayload
 } from './cart.types'
+import { MIN_QUANTITY } from '@/constants/shop'
 
 const initialState: ICartInitialState = {
 	items: []
@@ -35,7 +36,7 @@ export const cartSlice = createSlice({
 			if (!item) return
 
 			if (type === 'plus') item.quantity++
-			else if (item.quantity > 1) item.quantity--
+			else if (item.quantity > MIN_QUANTITY) item.quantity--
 		},
 		reset: state => {
 			state.items = []

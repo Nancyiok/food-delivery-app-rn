@@ -1,6 +1,8 @@
+import { CURRENCY, PRICE_LOCALE } from '@/constants/shop'
+
 export const convertPrice = (price: number) => {
-	return price.toLocaleString('en-US', {
+	return price.toLocaleString(PRICE_LOCALE, {
 		style: 'currency',
-		currency: 'USD'
+		currency: CURRENCY
 	})
 }

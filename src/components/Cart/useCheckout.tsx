@@ -7,7 +7,9 @@ import { useCart } from '@/hooks/useCart'
 
 import { OrderService } from '@/services/order.service'
 
+import { MUTATION_KEYS } from '@/constants/query-keys'
 import { ROUTES } from '@/constants/routes'
+import { MERCHANT_NAME } from '@/constants/shop'
 
 export const useCheckout = () => {
 	const router = useRouter()
@@ -17,7 +19,7 @@ export const useCheckout = () => {
 	const { initPaymentSheet, presentPaymentSheet } = useStripe()
 
 	const { mutateAsync: placeOrder } = useMutation({
-		mutationKey: ['place order'],
+		mutationKey: [MUTATION_KEYS.placeOrder],
 		mutationFn: () =>
 			OrderService.place({
 				items: items.map(item => ({
@@ -33,7 +35,7 @@ export const useCheckout = () => {
 			const { clientSecret } = await placeOrder()
 
 			const { error } = await initPaymentSheet({
-				merchantDisplayName: 'Your Merchant Name',
+				merchantDisplayName: MERCHANT_NAME,
 				paymentIntentClientSecret: clientSecret
 			})
 

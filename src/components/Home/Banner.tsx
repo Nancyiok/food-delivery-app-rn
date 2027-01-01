@@ -3,6 +3,8 @@ import { Link } from 'expo-router'
 import { FC } from 'react'
 import { Pressable, Text, View } from 'react-native'
 
+import { ROUTES } from '@/constants/routes'
+
 const Banner: FC = () => {
 	return (
 		<View className='mt-5 w-full rounded-2xl bg-primary-light p-5'>
@@ -11,7 +13,7 @@ const Banner: FC = () => {
 					Fast delivery - delicious choice every time!
 				</Text>
 
-				<Link href='/explorer' asChild>
+				<Link href={ROUTES.explorer} asChild>
 					<Pressable className='mt-4 w-28 rounded-full bg-black py-2'>
 						<Text className='text-center font-medium text-white'>
 							Order now

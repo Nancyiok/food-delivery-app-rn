@@ -2,6 +2,8 @@ import {create} from 'axios'
 
 import { API_URL } from '@/config/api.config'
 
+import { HTTP_UNAUTHORIZED, JSON_HEADERS, JWT_ERRORS } from '@/constants/api'
+
 import { getAccessToken, deleteTokensStorage } from '../auth/auth.helpers'
 
 import { errorCatch } from './error.api'
@@ -10,9 +12,7 @@ import { getNewTokens } from './helper.auth'
 
 const instance = create({
 	baseURL: API_URL,
-	headers: {
-		'Content-Type': 'application/json'
-	}
+	headers: JSON_HEADERS
 })
 
 let onSessionExpired: (() => void) | null = null
@@ -36,9 +36,9 @@ instance.interceptors.response.use(
 		const originalRequest = error.config
 
 		if (
-			(error.response?.status === 401 ||
-				errorCatch(error) === 'jwt expired' ||
-				errorCatch(error) === 'jwt must be provided') &&
+			(error.response?.status === HTTP_UNAUTHORIZED ||
+				errorCatch(error) === JWT_ERRORS.expired ||
+				errorCatch(error) === JWT_ERRORS.notProvided) &&
 			error.config &&
 			!error.config._isRetry
 		) {
@@ -47,7 +47,7 @@ instance.interceptors.response.use(
 				await getNewTokens()
 				return instance.request(originalRequest)
 			} catch (error) {
-				if (errorCatch(error) === 'jwt expired') {
+				if (errorCatch(error) === JWT_ERRORS.expired) {
 					await deleteTokensStorage()
 					onSessionExpired?.()
 				}

@@ -9,6 +9,8 @@ import { cn } from '@/utils/cn'
 
 import { FeatherIcon } from '../ui/FeatherIcon'
 
+import { MIN_QUANTITY } from '@/constants/shop'
+
 type Props = {
 	product: IProduct
 }
@@ -24,7 +26,7 @@ const AddToCartButton = ({ product }: Props) => {
 		if (isInCart) {
 			removeFromCart(product.id)
 		} else {
-			addToCart({ product, quantity: 1 })
+			addToCart({ product, quantity: MIN_QUANTITY })
 		}
 	}
 

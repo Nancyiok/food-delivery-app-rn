@@ -10,6 +10,7 @@ import { useProfile } from '../Profile/useProfile'
 import { MaterialIcon } from '../ui/MaterialIcon'
 
 import { MUTATION_KEYS, QUERY_KEYS } from '@/constants/query-keys'
+import { HIT_SLOP } from '@/constants/ui'
 
 interface IFavoriteButton {
 	productId: string
@@ -34,7 +35,7 @@ const FavoriteButton: FC<IFavoriteButton> = ({ productId }) => {
 		<Pressable
 			onPress={() => mutate()}
 			disabled={isPending}
-			hitSlop={8}
+			hitSlop={HIT_SLOP}
 			accessibilityRole='button'
 			accessibilityLabel={
 				isFavorite ? 'Remove from favorites' : 'Add to favorites'

@@ -13,6 +13,10 @@ import { getImageUrl } from '@/config/api.config'
 
 import { FeatherIcon } from '../ui/FeatherIcon'
 
+import { ROUTES } from '@/constants/routes'
+import { MIN_QUANTITY } from '@/constants/shop'
+import { HIT_SLOP } from '@/constants/ui'
+
 interface ICartItemProps {
 	item: ICartItem
 }
@@ -20,13 +24,13 @@ interface ICartItemProps {
 const CartItem: FC<ICartItemProps> = ({ item }) => {
 	const { changeQuantity, removeFromCart } = useActions()
 	const { id, product, quantity } = item
-	const isMinQuantity = quantity === 1
+	const isMinQuantity = quantity === MIN_QUANTITY
 
 	return (
 		<View className='flex-row items-center gap-4'>
 			<Link
 				href={{
-					pathname: '/product/[slug]',
+					pathname: ROUTES.product,
 					params: { slug: product.slug }
 				}}
 				asChild
@@ -52,7 +56,7 @@ const CartItem: FC<ICartItemProps> = ({ item }) => {
 					<Pressable
 						onPress={() => changeQuantity({ id, type: 'minus' })}
 						disabled={isMinQuantity}
-						hitSlop={8}
+						hitSlop={HIT_SLOP}
 						accessibilityRole='button'
 						accessibilityLabel='Decrease quantity'
 						className={cn(
@@ -71,7 +75,7 @@ const CartItem: FC<ICartItemProps> = ({ item }) => {
 					</Text>
 					<Pressable
 						onPress={() => changeQuantity({ id, type: 'plus' })}
-						hitSlop={8}
+						hitSlop={HIT_SLOP}
 						accessibilityRole='button'
 						accessibilityLabel='Increase quantity'
 						className='rounded-full bg-gray-100 p-1.5'
@@ -87,7 +91,7 @@ const CartItem: FC<ICartItemProps> = ({ item }) => {
 
 			<Pressable
 				onPress={() => removeFromCart(id)}
-				hitSlop={8}
+				hitSlop={HIT_SLOP}
 				accessibilityRole='button'
 				accessibilityLabel='Remove from cart'
 			>

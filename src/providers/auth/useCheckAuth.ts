@@ -8,6 +8,8 @@ import { getNewTokens } from '@/services/api/helper.auth'
 import { AuthService } from '@/services/auth/auth.services'
 import { EnumSecureStore } from '@/types/auth.interface'
 
+import { JWT_ERRORS } from '@/constants/api'
+
 export const useCheckAuth = () => {
 	const { setUser } = useAuth()
 
@@ -19,7 +21,7 @@ export const useCheckAuth = () => {
 			try {
 				await getNewTokens()
 			} catch (e) {
-				if (errorCatch(e) === 'jwt expired') {
+				if (errorCatch(e) === JWT_ERRORS.expired) {
 					await AuthService.logout()
 					setUser(null)
 				}

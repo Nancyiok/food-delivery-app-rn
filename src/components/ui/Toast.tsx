@@ -9,6 +9,8 @@ import { FeatherIcon } from '@/components/ui/FeatherIcon'
 
 import { cn } from '@/utils/cn'
 
+import { TOAST_TOP_OFFSET } from '@/constants/ui'
+
 interface IToastCard extends Pick<
 	BaseToastProps,
 	'text1' | 'text2' | 'onPress'
@@ -81,6 +83,8 @@ const toastConfig: ToastConfig = {
 	)
 }
 
-const Toast = () => <RnToast topOffset={50} config={toastConfig} />
+const Toast = () => (
+	<RnToast topOffset={TOAST_TOP_OFFSET} config={toastConfig} />
+)
 
 export default Toast

@@ -5,6 +5,8 @@ import { EnumSecureStore, IAuthResponse } from '@/types/auth.interface'
 
 import { API_URL, getAuthUrl } from '@/config/api.config'
 
+import { JSON_HEADERS } from '@/constants/api'
+
 import { saveToStorage } from '../auth/auth.helpers'
 
 
@@ -17,9 +19,7 @@ export const getNewTokens = async () => {
 			refreshToken
 		},
 		{
-			headers: {
-				'Content-Type': 'application/json'
-			}
+			headers: JSON_HEADERS
 		}
 	)
 

@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { useDebounce } from '@/hooks/useDebounce'
 
 import { ISearchFormData } from './search.interface'
+import { SEARCH_DEBOUNCE_MS } from '@/constants/ui'
 
 export const useSearchForm = () => {
 	const { control, watch } = useForm<ISearchFormData>({
@@ -12,7 +13,7 @@ export const useSearchForm = () => {
 	})
 
 	const searchTerm = watch('searchTerm')
-	const debouncedSearch = useDebounce(searchTerm, 500)
+	const debouncedSearch = useDebounce(searchTerm, SEARCH_DEBOUNCE_MS)
 	return useMemo(
 		() => ({
 			debouncedSearch,

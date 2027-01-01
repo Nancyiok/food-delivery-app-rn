@@ -2,5 +2,12 @@ export const ROUTES = {
 	home: '/',
 	login: '/login',
 	signUp: '/sign-up',
-	thanks: '/thanks'
+	cart: '/cart',
+	thanks: '/thanks',
+	explorer: '/explorer',
+	favorites: '/favorites',
+	search: '/search',
+	profile: '/profile',
+	product: '/product/[slug]',
+	category: '/category/[slug]'
 } as const

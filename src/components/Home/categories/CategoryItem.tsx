@@ -6,6 +6,8 @@ import { ICategory } from '@/types/category.interface'
 
 import { getImageUrl } from '@/config/api.config'
 
+import { ROUTES } from '@/constants/routes'
+
 interface ICategoryItem {
 	category: ICategory
 }
@@ -15,7 +17,7 @@ const CategoryItem: FC<ICategoryItem> = ({ category }) => {
 	return (
 		<Link
 			href={{
-				pathname: '/category/[slug]',
+				pathname: ROUTES.category,
 				params: { slug: category.slug }
 			}}
 			asChild

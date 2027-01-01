@@ -11,5 +11,6 @@ export const QUERY_KEYS = {
 export const MUTATION_KEYS = {
 	login: 'login',
 	signUp: 'signUp',
-	toggleFavorite: 'toggle favorite'
+	toggleFavorite: 'toggle favorite',
+	placeOrder: 'place order'
 } as const

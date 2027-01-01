@@ -5,6 +5,8 @@ import { useProfile } from '../Profile/useProfile'
 import { IconLink } from '../ui/IconLink'
 import Skeleton from '../ui/Skeleton'
 
+import { ROUTES } from '@/constants/routes'
+
 const Header: FC = () => {
 	const { profile, isLoading } = useProfile()
 
@@ -18,7 +20,7 @@ const Header: FC = () => {
 				</Text>
 			)}
 
-			<IconLink href='/cart' icon='shopping-cart' />
+			<IconLink href={ROUTES.cart} icon='shopping-cart' />
 		</View>
 	)
 }
