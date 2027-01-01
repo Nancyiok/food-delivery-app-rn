@@ -1,5 +1,4 @@
 import { Text, View } from 'react-native'
-import Toast from 'react-native-toast-message'
 
 import { useCart } from '@/hooks/useCart'
 
@@ -8,19 +7,15 @@ import { convertPrice } from '@/utils/convertPrice'
 import Layout from '../layout/Layout/Layout'
 import BackHeader from '../ui/BackHeader'
 import { Button } from '../ui/Button'
+import EmptyState from '../ui/EmptyState'
 
 import CartItem from './CartItem'
+import { useCheckout } from './useCheckout'
 
 const CartFeature = () => {
 	const { items, total } = useCart()
 
-	// TODO: send the order when the backend gets an orders endpoint
-	const placeOrder = () => {
-		Toast.show({
-			type: 'info',
-			text1: 'Checkout is not available yet'
-		})
-	}
+	const { onCheckout } = useCheckout()
 
 	return (
 		<Layout>
@@ -43,15 +38,17 @@ const CartFeature = () => {
 
 					<Button
 						title='Place order'
-						onPress={placeOrder}
+						onPress={onCheckout}
 						accessibilityRole='button'
 						className='mt-5 active:bg-primary-light'
 					/>
 				</View>
 			) : (
-				<Text className='mt-5 text-center text-muted'>
-					Your cart is empty
-				</Text>
+				<EmptyState
+					image={require('@/assets/images/empty-cart.svg')}
+					title='Your cart is empty'
+					text='Add something tasty and it will appear here'
+				/>
 			)}
 		</Layout>
 	)
