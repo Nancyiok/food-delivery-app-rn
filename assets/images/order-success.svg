@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="260" viewBox="0 0 280 260" fill="none">
+  <!-- background -->
+  <circle cx="140" cy="136" r="104" fill="#DCFCE7"/>
+  <ellipse cx="140" cy="229" rx="66" ry="7" fill="#BBF7D0"/>
+
+  <!-- confetti -->
+  <circle cx="46" cy="52" r="5" fill="#EF4444"/>
+  <circle cx="236" cy="42" r="5" fill="#E7A84D"/>
+  <circle cx="22" cy="128" r="4" fill="#4ADE80"/>
+  <circle cx="262" cy="124" r="4" fill="#FBA4A4"/>
+  <circle cx="104" cy="16" r="4" fill="#22C55E"/>
+  <circle cx="30" cy="196" r="4" fill="#E7A84D"/>
+  <path d="M70 26 L78 36 M196 14 L190 26 M20 84 L32 88 M262 78 L250 84 M254 174 L264 180" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M146 10 C150 14 146 18 150 22 M36 158 C32 162 38 166 34 170 M224 66 C230 64 230 72 236 70" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- raised arms -->
+  <path d="M86 166 C68 160 58 146 56 126" stroke="#14532D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M194 166 C212 160 222 146 224 126" stroke="#14532D" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="56" cy="121" r="9" fill="#14532D"/>
+  <circle cx="224" cy="121" r="9" fill="#14532D"/>
+
+  <!-- groceries -->
+  <g transform="translate(17 -97) scale(1.15)">
+    <g transform="rotate(12 140 160)">
+      <rect x="128" y="128" width="22" height="70" rx="11" fill="#E7A84D"/>
+      <path d="M134 145 L144 139 M134 157 L144 151 M134 169 L144 163" stroke="#C98530" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M84 188 C66 176 62 160 68 148 C82 152 92 168 90 188 Z" fill="#16A34A"/>
+    <path d="M84 188 C80 170 86 154 98 146 C106 160 102 178 94 190 Z" fill="#22C55E"/>
+    <circle cx="110" cy="174" r="17" fill="#EF4444"/>
+    <circle cx="103" cy="168" r="3.500" fill="#F87171"/>
+    <path d="M110 160 C105 155 99 155 96 159 C100 164 106 164 110 160 C114 164 120 164 124 159 C121 155 115 155 110 160 Z" fill="#4ADE80"/>
+    <path d="M110 160 L112 152" stroke="#4ADE80" stroke-width="3.500" stroke-linecap="round"/>
+
+    <!-- bag, the same as in courier.svg -->
+    <path d="M58 188 C58 183 61 180 66 180 L148 180 C153 180 156 183 156 188 L156 274 C156 278 153 281 149 281 L65 281 C61 281 58 278 58 274 Z" fill="#FFF4DE"/>
+    <path d="M58 188 C58 183 61 180 66 180 L148 180 C153 180 156 183 156 188 L156 195 L58 195 Z" fill="#F1DCB4"/>
+
+    <!-- happy face -->
+    <path d="M87 219 C89 212 97 212 99 219 M115 219 C117 212 125 212 127 219" stroke="#14532D" stroke-width="4.500" stroke-linecap="round"/>
+    <circle cx="80" cy="229" r="5" fill="#FBA4A4"/>
+    <circle cx="134" cy="229" r="5" fill="#FBA4A4"/>
+    <path d="M95 228 L119 228 C119 246 95 246 95 228 Z" fill="#14532D" stroke="#14532D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M101 238.500 C104 235 110 235 113 238.500 C110 242 104 242 101 238.500 Z" fill="#EF4444"/>
+  </g>
+
+  <!-- check mark -->
+  <circle cx="200" cy="208" r="26" fill="#FFFFFF"/>
+  <circle cx="200" cy="208" r="21" fill="#16A34A"/>
+  <path d="M190.500 208.500 L197.500 215.500 L210 202" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
