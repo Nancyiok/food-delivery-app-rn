@@ -6,39 +6,54 @@
 
 Mobile app for ordering food. I built it with React Native and Expo. The backend is in a [separate repository](https://github.com/Nancyiok/food-delivery-app).
 
+You can sign up, browse products by category, search, save favorites, fill the cart and pay for the order with Stripe.
+
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/home.png" width="250" alt="Home screen with a banner, categories and products" /><br /><b>Home</b></td>
-    <td align="center" width="33%"><img src="docs/screenshots/search.png" width="250" alt="Search results for pizza" /><br /><b>Search</b></td>
-    <td align="center" width="33%"><img src="docs/screenshots/product.png" width="250" alt="Product page of a pepperoni pizza" /><br /><b>Product</b></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/favorites.png" width="250" alt="List of favorite products" /><br /><b>Favorites</b></td>
-    <td align="center" width="33%"><img src="docs/screenshots/cart.png" width="250" alt="Cart with three products and a total" /><br /><b>Cart</b></td>
-    <td align="center" width="33%"><img src="docs/screenshots/thanks.png" width="250" alt="Thank you screen after an order" /><br /><b>Order placed</b></td>
-  </tr>
-</table>
+### Start and login
 
-You can sign up, browse products by category, search, save favorites, fill the cart and pay for the order with Stripe.
+![Splash screen, login and sign up](docs/screenshots/login.png)
+
+![Signing in, server error and form errors](docs/screenshots/login-states.png)
+
+### Catalog
+
+![Home, all products and category](docs/screenshots/catalog.png)
+
+![Loading states of home, products and category](docs/screenshots/loading.png)
+
+### Product
+
+![Product page, product added to cart and loading state](docs/screenshots/product.png)
+
+### Search
+
+![Empty search, results and nothing found](docs/screenshots/search.png)
+
+### Cart
+
+![Cart, empty cart and placed order](docs/screenshots/cart.png)
+
+### Favorites and profile
+
+![Favorites, empty favorites and profile](docs/screenshots/profile.png)
 
 ## Tech stack
 
 <table>
   <tr>
-    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br /><sub><b>TypeScript</b></sub></td>
-    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React Native" /><br /><sub><b>React Native</b></sub></td>
-    <td align="center" width="90"><img src="https://cdn.simpleicons.org/expo/4630EB" width="48" height="48" alt="Expo" /><br /><sub><b>Expo</b></sub></td>
-    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="NativeWind" /><br /><sub><b>NativeWind</b></sub></td>
-    <td align="center" width="90"><img src="https://skillicons.dev/icons?i=redux" width="48" height="48" alt="Redux Toolkit" /><br /><sub><b>Redux Toolkit</b></sub></td>
+    <td align="center" width="220"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br /><sub><b>TypeScript</b></sub></td>
+    <td align="center" width="220"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React Native" /><br /><sub><b>React Native</b></sub></td>
+    <td align="center" width="220"><img src="https://cdn.simpleicons.org/expo/4630EB" width="48" height="48" alt="Expo" /><br /><sub><b>Expo</b></sub></td>
+    <td align="center" width="220"><img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="NativeWind" /><br /><sub><b>NativeWind</b></sub></td>
+    <td align="center" width="220"><img src="https://skillicons.dev/icons?i=redux" width="48" height="48" alt="Redux Toolkit" /><br /><sub><b>Redux Toolkit</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="90"><img src="https://cdn.simpleicons.org/reactquery/FF4154" width="48" height="48" alt="TanStack Query" /><br /><sub><b>TanStack Query</b></sub></td>
-    <td align="center" width="90"><img src="https://cdn.simpleicons.org/reacthookform/EC5990" width="48" height="48" alt="React Hook Form" /><br /><sub><b>React Hook Form</b></sub></td>
-    <td align="center" width="90"><img src="https://cdn.simpleicons.org/zod/3E67B1" width="48" height="48" alt="Zod" /><br /><sub><b>Zod</b></sub></td>
-    <td align="center" width="90"><img src="https://cdn.simpleicons.org/axios/5A29E4" width="48" height="48" alt="Axios" /><br /><sub><b>Axios</b></sub></td>
-    <td align="center" width="90"><img src="https://cdn.simpleicons.org/stripe/635BFF" width="48" height="48" alt="Stripe" /><br /><sub><b>Stripe</b></sub></td>
+    <td align="center" width="220"><img src="https://cdn.simpleicons.org/reactquery/FF4154" width="48" height="48" alt="TanStack Query" /><br /><sub><b>TanStack Query</b></sub></td>
+    <td align="center" width="220"><img src="https://cdn.simpleicons.org/reacthookform/EC5990" width="48" height="48" alt="React Hook Form" /><br /><sub><b>React Hook Form</b></sub></td>
+    <td align="center" width="220"><img src="https://cdn.simpleicons.org/zod/3E67B1" width="48" height="48" alt="Zod" /><br /><sub><b>Zod</b></sub></td>
+    <td align="center" width="220"><img src="https://cdn.simpleicons.org/axios/5A29E4" width="48" height="48" alt="Axios" /><br /><sub><b>Axios</b></sub></td>
+    <td align="center" width="220"><img src="https://cdn.simpleicons.org/stripe/635BFF" width="48" height="48" alt="Stripe" /><br /><sub><b>Stripe</b></sub></td>
   </tr>
 </table>
 
