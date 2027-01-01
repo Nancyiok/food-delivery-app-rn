@@ -5,6 +5,7 @@ import Heading from '@/components/ui/Heading'
 
 import Catalog from '../Catalog/Catalog'
 import Layout from '../layout/Layout/Layout'
+import EmptyState from '../ui/EmptyState'
 import { FormInput } from '../ui/FormInput'
 
 import { useSearch } from './useSearch'
@@ -23,11 +24,25 @@ const Search: FC = () => {
 					keyboardType='web-search'
 				/>
 			</View>
-			{!!searchTerm && (
-				<View className='mt-2'>
-					<Catalog products={products} isLoading={isLoading} />
-				</View>
-			)}
+			<Catalog
+				products={searchTerm ? products : []}
+				isLoading={!!searchTerm && isLoading}
+				emptyState={
+					<EmptyState
+						image={require('@/assets/images/search-food.svg')}
+						title={
+							searchTerm
+								? 'Nothing found'
+								: 'What would you like to eat?'
+						}
+						text={
+							searchTerm
+								? 'Try another product name'
+								: 'Start typing a product name'
+						}
+					/>
+				}
+			/>
 		</Layout>
 	)
 }

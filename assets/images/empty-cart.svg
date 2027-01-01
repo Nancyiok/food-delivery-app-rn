@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220" fill="none">
+  <!-- background -->
+  <circle cx="120" cy="112" r="88" fill="#DCFCE7"/>
+  <ellipse cx="120" cy="191" rx="54" ry="6" fill="#BBF7D0"/>
+  <circle cx="34" cy="62" r="4" fill="#4ADE80"/>
+  <circle cx="210" cy="76" r="4" fill="#FBA4A4"/>
+  <circle cx="26" cy="150" r="4" fill="#E7A84D"/>
+
+  <!-- arms -->
+  <path d="M78 136 C66 142 62 152 64 164" stroke="#14532D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M162 136 C174 142 178 152 176 164" stroke="#14532D" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- handles of the bag -->
+  <path d="M100 86 C100 54 140 54 140 86" stroke="#E7A84D" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- empty bag -->
+  <path d="M74 90 C74 85 77 82 82 82 L158 82 C163 82 166 85 166 90 L166 182 C166 186 163 189 159 189 L81 189 C77 189 74 186 74 182 Z" fill="#FFF4DE"/>
+  <path d="M74 90 C74 85 77 82 82 82 L158 82 C163 82 166 85 166 90 L166 98 L74 98 Z" fill="#F1DCB4"/>
+
+  <!-- sad face -->
+  <path d="M98 121 L107 118 M142 121 L133 118" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="105" cy="131" r="5" fill="#14532D"/>
+  <circle cx="135" cy="131" r="5" fill="#14532D"/>
+  <circle cx="93" cy="142" r="5" fill="#FBA4A4"/>
+  <circle cx="147" cy="142" r="5" fill="#FBA4A4"/>
+  <path d="M111 151 C115 145 125 145 129 151" stroke="#14532D" stroke-width="4" stroke-linecap="round"/>
+</svg>

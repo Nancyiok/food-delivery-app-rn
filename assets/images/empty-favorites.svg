@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220" fill="none">
+  <!-- background -->
+  <circle cx="120" cy="112" r="88" fill="#DCFCE7"/>
+  <ellipse cx="120" cy="188" rx="40" ry="6" fill="#BBF7D0"/>
+  <circle cx="30" cy="132" r="4" fill="#4ADE80"/>
+  <circle cx="186" cy="26" r="4" fill="#E7A84D"/>
+  <circle cx="216" cy="140" r="4" fill="#16A34A"/>
+
+  <!-- small hearts -->
+  <path d="M42 66 C33 60 30 55 30 50 C30 43 39 41 42 48 C45 41 54 43 54 50 C54 55 51 60 42 66 Z" fill="#FBA4A4"/>
+  <path d="M206 84 C199 79 196 75 196 71 C196 65 204 64 206 69 C208 64 216 65 216 71 C216 75 213 79 206 84 Z" fill="#F87171"/>
+
+  <!-- arms -->
+  <path d="M72 124 C60 124 52 116 50 104" stroke="#14532D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M168 124 C180 124 188 116 190 104" stroke="#14532D" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- big heart -->
+  <path d="M120 180 C78 152 58 130 58 101 C58 79 74 65 92 65 C104 65 115 72 120 83 C125 72 136 65 148 65 C166 65 182 79 182 101 C182 130 162 152 120 180 Z" fill="#EF4444"/>
+  <path d="M73 97 C74 87 80 81 88 79" stroke="#F87171" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- face -->
+  <circle cx="103" cy="112" r="5" fill="#FFF4DE"/>
+  <circle cx="137" cy="112" r="5" fill="#FFF4DE"/>
+  <circle cx="91" cy="123" r="5" fill="#FBA4A4"/>
+  <circle cx="149" cy="123" r="5" fill="#FBA4A4"/>
+  <path d="M109 124 C113 134 127 134 131 124" stroke="#FFF4DE" stroke-width="4.500" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220" fill="none">
+  <!-- background -->
+  <circle cx="120" cy="112" r="88" fill="#DCFCE7"/>
+  <circle cx="32" cy="70" r="4" fill="#EF4444"/>
+  <circle cx="212" cy="62" r="4" fill="#E7A84D"/>
+  <circle cx="28" cy="146" r="4" fill="#4ADE80"/>
+
+  <!-- leaves -->
+  <path d="M66 166 C48 160 40 146 42 132 C56 132 68 144 70 162 Z" fill="#16A34A"/>
+  <path d="M68 168 C60 154 62 140 72 130 C82 140 84 156 76 168 Z" fill="#22C55E"/>
+
+  <!-- tomato -->
+  <circle cx="86" cy="172" r="18" fill="#EF4444"/>
+  <circle cx="79" cy="166" r="3.500" fill="#F87171"/>
+  <path d="M86 157 C81 152 75 152 72 156 C76 161 82 161 86 157 C90 161 96 161 100 156 C97 152 91 152 86 157 Z" fill="#4ADE80"/>
+
+  <!-- magnifier -->
+  <path d="M158 134 L190 166" stroke="#E7A84D" stroke-width="18" stroke-linecap="round"/>
+  <path d="M152 128 L162 138" stroke="#14532D" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="122" cy="96" r="45" fill="#FFF4DE" stroke="#14532D" stroke-width="11"/>
+  <path d="M93 86 C96 77 103 70 112 67" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- face -->
+  <circle cx="109" cy="95" r="5" fill="#14532D"/>
+  <circle cx="137" cy="95" r="5" fill="#14532D"/>
+  <circle cx="99" cy="106" r="5" fill="#FBA4A4"/>
+  <circle cx="147" cy="106" r="5" fill="#FBA4A4"/>
+  <path d="M113 106 C117 115 129 115 133 106" stroke="#14532D" stroke-width="4.500" stroke-linecap="round"/>
+</svg>
